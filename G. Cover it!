@@ -1,0 +1,62 @@
+import java.io.*
+import java.util.*
+
+fun main() {
+    val st = DataInputStream(BufferedInputStream(System.`in`, 1 shl 16))
+    fun readInt(): Int {
+        var ret = 0
+        var b = st.read()
+        while (b <= ' '.code) b = st.read()
+        while (b >= '0'.code && b <= '9'.code) {
+            ret = ret * 10 + (b - '0'.code)
+            b = st.read()
+        }
+        return ret
+    }
+
+    val t = readInt()
+    val sb = StringBuilder()
+    repeat(t) {
+        val n = readInt()
+        val m = readInt()
+        val head = IntArray(n + 1) { -1 }
+        val nxt = IntArray(2 * m)
+        val to = IntArray(2 * m)
+        var cnt = 0
+        for (i in 0 until m) {
+            val u = readInt()
+            val v = readInt()
+            to[cnt] = v; nxt[cnt] = head[u]; head[u] = cnt++
+            to[cnt] = u; nxt[cnt] = head[v]; head[v] = cnt++
+        }
+        val depth = IntArray(n + 1) { -1 }
+        val queue = IntArray(n)
+        var qh = 0
+        var qt = 0
+        queue[qt++] = 1
+        depth[1] = 0
+        while (qh < qt) {
+            val u = queue[qh++]
+            var e = head[u]
+            while (e != -1) {
+                val v = to[e]
+                if (depth[v] == -1) {
+                    depth[v] = depth[u] + 1
+                    queue[qt++] = v
+                }
+                e = nxt[e]
+            }
+        }
+        var evenCount = 0
+        for (i in 1..n) if (depth[i] % 2 == 0) evenCount++
+        val oddCount = n - evenCount
+        val pick = if (evenCount <= oddCount) 0 else 1
+        val k = if (pick == 0) evenCount else oddCount
+        sb.append(k).append('\n')
+        for (i in 1..n) {
+            if (depth[i] % 2 == pick) sb.append(i).append(' ')
+        }
+        sb.append('\n')
+    }
+    print(sb)
+}
