@@ -1,0 +1,9 @@
+fun main() {
+    val t = readLine()!!.trim().toInt()
+    val sb = StringBuilder()
+    repeat(t) {
+        val (h, m) = readLine()!!.trim().split(" ").map { it.toInt() }
+        sb.appendLine(24 * 60 - (h * 60 + m))
+    }
+    print(sb)
+}
