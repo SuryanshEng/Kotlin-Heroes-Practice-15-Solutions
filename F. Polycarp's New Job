@@ -1,0 +1,25 @@
+import java.io.*
+import java.util.*
+
+fun main() {
+    val br = BufferedReader(InputStreamReader(System.`in`))
+    val n = br.readLine().trim().toInt()
+    var maxSmall = 0L
+    var maxLarge = 0L
+    val sb = StringBuilder()
+    repeat(n) {
+        val st = StringTokenizer(br.readLine())
+        val c = st.nextToken()
+        val a = st.nextToken().toLong()
+        val b = st.nextToken().toLong()
+        val lo = minOf(a, b)
+        val hi = maxOf(a, b)
+        if (c == "+") {
+            if (lo > maxSmall) maxSmall = lo
+            if (hi > maxLarge) maxLarge = hi
+        } else {
+            sb.appendLine(if (maxSmall <= lo && maxLarge <= hi) "YES" else "NO")
+        }
+    }
+    print(sb)
+}
