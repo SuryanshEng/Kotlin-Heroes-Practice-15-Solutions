@@ -1,0 +1,19 @@
+fun main() {
+    val (n, k) = readLine()!!.trim().split(" ").map { it.toLong() }
+    val base = k * (k + 1) / 2
+    if (base > n) { println("NO"); return }
+    val rem = n - base
+    val add = rem / k
+    val extra = (rem % k).toInt()
+    val kk = k.toInt()
+    val a = LongArray(kk) { (it + 1).toLong() + add }
+    for (i in kk - extra until kk) a[i]++
+    var ok = true
+    for (i in 1 until kk) {
+        if (a[i] <= a[i - 1] || a[i] > 2 * a[i - 1]) { ok = false; break }
+    }
+    if (!ok) { println("NO"); return }
+    val sb = StringBuilder("YES\n")
+    for (x in a) sb.append(x).append(' ')
+    println(sb)
+}
