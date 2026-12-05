@@ -1,0 +1,16 @@
+fun main() {
+    val s = readLine()!!.trim()
+    val a = s.indexOf('[')
+    if (a == -1) { println(-1); return }
+    val b = s.indexOf(':', a + 1)
+    if (b == -1) { println(-1); return }
+    val d = s.lastIndexOf(']')
+    if (d == -1 || d <= b) { println(-1); return }
+    val c = s.lastIndexOf(':', d - 1)
+    if (c <= b) { println(-1); return }
+    var cnt = 0
+    for (i in b + 1 until c) {
+        if (s[i] == '|') cnt++
+    }
+    println(4 + cnt)
+}
