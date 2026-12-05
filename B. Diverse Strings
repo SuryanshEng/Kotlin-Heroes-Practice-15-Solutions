@@ -1,0 +1,16 @@
+fun main() {
+    val n = readLine()!!.trim().toInt()
+    val sb = StringBuilder()
+    repeat(n) {
+        val s = readLine()!!.trim().toCharArray().sorted()
+        var ok = true
+        for (i in 1 until s.size) {
+            if (s[i] - s[i - 1] != 1) {
+                ok = false
+                break
+            }
+        }
+        sb.appendLine(if (ok) "Yes" else "No")
+    }
+    print(sb)
+}
