@@ -1,0 +1,12 @@
+fun main() {
+    val t = readLine()!!.trim().toInt()
+    val sb = StringBuilder()
+    repeat(t) {
+        val (n, m, k) = readLine()!!.trim().split(" ").map { it.toInt() }
+        val x = minOf(m, n / k)
+        val rest = m - x
+        val y = (rest + k - 2) / (k - 1)
+        sb.appendLine(x - y)
+    }
+    print(sb)
+}
